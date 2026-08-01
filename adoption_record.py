@@ -1,11 +1,3 @@
-"""
-adoption_record.py
-Lakeshore PAWS - Pet Adoption Management System
-
-This file defines the AdoptionRecord class, which links one Animal
-to one Adopter.
-"""
-
 
 class AdoptionRecord:
     """One completed adoption: an animal, an adopter, and a date."""

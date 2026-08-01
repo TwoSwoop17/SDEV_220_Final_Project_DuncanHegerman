@@ -1,10 +1,3 @@
-"""
-animal.py
-Lakeshore PAWS - Pet Adoption Management System
-
-This file defines the Animal class.
-"""
-
 # TUPLE: the valid species options. A tuple is used because this list
 # should never change while the program is running.
 SPECIES = ("Dog", "Cat", "Rabbit", "Bird")

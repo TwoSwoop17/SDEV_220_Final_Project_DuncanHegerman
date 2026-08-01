@@ -1,11 +1,3 @@
-"""
-adopter.py
-Lakeshore PAWS - Pet Adoption Management System
-
-This file defines the Adopter class.
-"""
-
-
 class Adopter:
     """A person who wants to adopt a pet."""
 
