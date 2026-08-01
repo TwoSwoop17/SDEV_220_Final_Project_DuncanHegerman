@@ -16,7 +16,7 @@ class ShelterApp:
         self.root.title("Lakeshore PAWS - Pet Adoption Management System")
         self.root.geometry("800x600")
 
-        # LISTS: the master records for this session.
+        
         self.animals = []
         self.adopters = []
         self.adoption_records = []
@@ -88,7 +88,7 @@ class ShelterApp:
         add_button = ttk.Button(form, text="Add Animal", command=self.add_animal)
         add_button.grid(row=0, column=4, rowspan=2, padx=12)
 
-        # Search bar
+        
         search_frame = ttk.Frame(self.animals_tab)
         search_frame.pack(fill="x", padx=10)
 
@@ -104,7 +104,7 @@ class ShelterApp:
         clear_button = ttk.Button(search_frame, text="Clear", command=self.clear_search)
         clear_button.pack(side="left", padx=4)
 
-        # List of animals
+        
         list_frame = ttk.LabelFrame(self.animals_tab, text="Animals in the Shelter")
         list_frame.pack(fill="both", expand=True, padx=10, pady=10)
 
@@ -187,7 +187,7 @@ class ShelterApp:
         breed = self.animal_breed.get().strip()
         age = self.animal_age.get().strip()
 
-        # Check that nothing was left blank.
+        
         if name == "":
             messagebox.showerror("Missing Information", "Please enter the animal's name.")
             return
@@ -198,7 +198,7 @@ class ShelterApp:
             messagebox.showerror("Missing Information", "Please enter the animal's age.")
             return
 
-        # Check that the age is a number.
+        
         if not age.isdigit():
             messagebox.showerror("Invalid Age", "Age must be a whole number, such as 3.")
             return
@@ -208,13 +208,13 @@ class ShelterApp:
             messagebox.showerror("Invalid Age", "Age must be between 0 and 30 years.")
             return
 
-        # The ID is one more than the number of animals already added.
+        
         animal_id = len(self.animals) + 1
 
         new_animal = Animal(animal_id, name, species, breed, age)
         self.animals.append(new_animal)
 
-        # Empty the form so the next animal can be typed in.
+        
         self.animal_name.delete(0, "end")
         self.animal_breed.delete(0, "end")
         self.animal_age.delete(0, "end")
@@ -243,8 +243,7 @@ class ShelterApp:
             messagebox.showerror("Missing Information", "Please enter an email address.")
             return
 
-        # Count the digits in the phone number so that formats like
-        # 219-555-0142 are still accepted.
+        
         digit_count = 0
         for character in phone:
             if character.isdigit():
@@ -289,14 +288,14 @@ class ShelterApp:
             messagebox.showerror("Nothing Selected", "Please choose both an animal and an adopter.")
             return
 
-        # Look up the objects using the dictionaries.
+        
         animal = self.animal_choices[animal_choice]
         adopter = self.adopter_choices[adopter_choice]
 
         record_id = len(self.adoption_records) + 1
         today = str(date.today())
 
-        # Create the record, then update the animal and the adopter.
+        
         new_record = AdoptionRecord(record_id, animal, adopter, today)
         self.adoption_records.append(new_record)
         animal.mark_adopted()
@@ -311,9 +310,7 @@ class ShelterApp:
         self.animal_search.delete(0, "end")
         self.refresh_animal_list()
 
-    # -----------------------------------------------------------------
-    # Helper methods
-    # -----------------------------------------------------------------
+    
     def get_available_animals(self):
         """Return a list of the animals that have not been adopted."""
         available = []
@@ -339,8 +336,6 @@ class ShelterApp:
         """Count the animals and work out the average age."""
         available = self.get_available_animals()
 
-        # ARRAY: holds the ages as a block of integers. The "i" means
-        # every value in the array must be an integer.
         ages = array("i")
         for animal in available:
             ages.append(animal.age)
@@ -350,7 +345,7 @@ class ShelterApp:
         else:
             average_age = 0.0
 
-        # DICTIONARY: counts how many of each species are available.
+        
         species_counts = {}
         for animal in available:
             if animal.species in species_counts:
@@ -369,9 +364,7 @@ class ShelterApp:
         }
         return stats
 
-    # -----------------------------------------------------------------
-    # Updating the screen
-    # -----------------------------------------------------------------
+    
     def refresh_all(self):
         self.refresh_animal_list()
         self.refresh_adopter_list()
@@ -437,7 +430,7 @@ class ShelterApp:
     def refresh_stats(self):
         stats = self.get_statistics()
 
-        # Build the species breakdown text, for example "Dog: 1, Cat: 2".
+        
         breakdown = ""
         for species in stats["species_counts"]:
             count = stats["species_counts"][species]
@@ -451,12 +444,10 @@ class ShelterApp:
 
         self.stats_label.config(text=text)
 
-    # -----------------------------------------------------------------
-    # Sample data
-    # -----------------------------------------------------------------
+    
     def load_sample_data(self):
         """Add a few animals and adopters so the app is not empty."""
-        # A LIST of TUPLES. Each tuple holds one row of starting data.
+        
         starter_animals = [
             ("Max", "Dog", "Labrador Retriever", 3),
             ("Luna", "Cat", "Tabby", 2),
